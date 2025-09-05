@@ -1,3 +1,3 @@
 ﻿// See https://aka.ms/new-console-template for more information
-
-Console.WriteLine("Hello, World!");
+int mauNguoiChoi = 100;
+Console.WriteLine(mauNguoiChoi);
