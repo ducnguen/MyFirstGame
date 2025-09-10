@@ -1,59 +1,83 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿using MyFirstGame;
 
-NhanVat nguoiChoi = new NhanVat();
-nguoiChoi.mau = 100;
-nguoiChoi.ten = "Duc";
+NhanVat anhHung = new NhanVat("Duc", 1000, 50);
 
-NhanVat quaiVat = new NhanVat();
-quaiVat.mau = 100;
-quaiVat.ten = "Dragon";
-
-while (nguoiChoi.mau > 0 && quaiVat.mau > 0)
+List<NhanVat> quaiVat = new List<NhanVat>();
+quaiVat.Add(new MaSoi("MaSoi", 100, 10));
+quaiVat.Add(new Dragon("Dragon", 100, 15));
+quaiVat.Add(new Rabit("Rabit", 100, 10));
+while (anhHung.ConSong && quaiVat.Count > 0)
 {
-    Console.WriteLine($"Chao mung {nguoiChoi}");
-    Console.WriteLine($"Ban co {nguoiChoi.mau}");
-    Console.WriteLine($"Mau quai {quaiVat.mau}");
-    Console.WriteLine($"Ban lua chon 1: Tan Cong 2: Bo chay");
-    String luaChon = Console.ReadLine();
-    
-    if (luaChon == "1")
+    Console.WriteLine("So quai vat");
+    for (int i = 0; i < quaiVat.Count; i++)
     {
-        
-            int satThuongNguoiChoi = 30;
-            quaiVat.mau -= satThuongNguoiChoi;
-            Console.WriteLine($"Ban vua gay {satThuongNguoiChoi} Quai con {quaiVat.mau}");
-            
-            if (quaiVat.mau > 0)
-            {
-                int satThuongQuai = 20;
-                nguoiChoi.mau -= satThuongQuai;
-                Console.WriteLine($"Ban bi quai danh tra {satThuongQuai} Ban con {nguoiChoi.mau}");
-            }
+        Console.WriteLine($"{i+1}. {quaiVat[i].Ten} {quaiVat[i].Mau}");
     }
-    else if (luaChon == "2")
+    Console.WriteLine($"Mau anh hung con {anhHung.Mau}");
+    if (anhHung.SoBinhMau <= 0)
     {
-        Console.WriteLine("Ban da chay tron thanh cong");
-        break;
+        Console.WriteLine("Ban da het binh mau");
     }
     else
     {
-        Console.WriteLine("Ban nhap khong  hop le");
+        Console.WriteLine($"So binh mau ban co {anhHung.SoBinhMau}");
     }
+    Console.WriteLine($"Lượt của: {anhHung} vs {quaiVat}"); 
+    Console.WriteLine("Ban chon 1: Tan cong, bo:Bo chay, h: hoi mau");
     
-    Console.WriteLine("Tran dau ket thuc");
-    if (quaiVat.mau <= 0 && nguoiChoi.mau > 0)
+    String luaChon= Console.ReadLine();
+    bool nguoiChoiHanhDong = false;
+    int soLuaChon;
+    if (luaChon.ToLower() == "bo")
     {
-        Console.WriteLine("Ban da chien thang");
+        Console.WriteLine("Ban da bo cuoc");
+        break;
     }
-    else if(quaiVat.mau >= 0 && nguoiChoi.mau <= 0)
+    else if (luaChon.ToLower() == "hh")
     {
-        Console.WriteLine("Ban da thua cuoc");
+        if (anhHung.SoBinhMau > 0)
+        {
+            anhHung.HoiMau(30);
+            nguoiChoiHanhDong = true;
+        }
     }
-    
+    else if (int.TryParse(luaChon, out soLuaChon))
+    {
+        int mucTieuIndex = soLuaChon - 1;
         
+        
+         if (mucTieuIndex >=0 && mucTieuIndex < quaiVat.Count)
+        {
+            NhanVat mucTieu = quaiVat[mucTieuIndex];
+            anhHung.TanCong(mucTieu);
+            if (!mucTieu.ConSong)
+            {
+                quaiVat.Remove(mucTieu);
+            }
+
+            nguoiChoiHanhDong = true;
+        }
+         
+    }
+    else
+    {
+        Console.WriteLine("Ban nhap sai gia tri");
+    }
+
+    if (nguoiChoiHanhDong == true && quaiVat.Count > 0 && anhHung.ConSong)
+    {
+        foreach (var quai in quaiVat)
+        {
+            quai.TanCong(anhHung);
+        }
+    }
 }
-public class NhanVat
+if (!anhHung.ConSong)
 {
-    public int mau;
-    public String ten;
-};
+    Console.WriteLine($"{anhHung.Ten} da thua cuoc");
+}
+else
+{
+    Console.WriteLine($"{anhHung.Ten} da chien thang");
+}
+
